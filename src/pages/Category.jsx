@@ -54,12 +54,15 @@ const Category = () => {
 
   let filteredProducts = products.slice();
 
-  if (catParam) {
+  // For "sticker sheets", we show all our imported sheet products. 
+  // If catParam is something else, we filter normally (though currently all products are sheets).
+  if (catParam && catParam.toLowerCase() !== 'sticker sheets') {
     filteredProducts = filteredProducts.filter(p => p.category?.toLowerCase() === catParam.toLowerCase());
   }
 
+  // The type filter dropdown should filter by our data.json's 'category' property (e.g. anime, cartoon)
   if (typeFilter !== 'all') {
-    filteredProducts = filteredProducts.filter(p => p.type?.toLowerCase() === typeFilter.toLowerCase());
+    filteredProducts = filteredProducts.filter(p => p.category?.toLowerCase() === typeFilter.toLowerCase());
   }
 
   if (sortFilter === 'price-low') {
@@ -221,18 +224,17 @@ const Category = () => {
                 <div className="col-md-6">
                   <div className="d-flex gap-3 justify-content-md-end mt-3 mt-md-0 flex-wrap">
                     <select className="form-select filter-select" id="typeFilter" value={typeFilter} onChange={e=>setTypeFilter(e.target.value)}>
-                      <option value="all">All Types</option>
-                      <option value="sport">Sport</option>
-                      <option value="nationalitie">Nationality</option>
-                      <option value="cartoon">Cartoon</option>
-                      <option value="marvel">Marvel</option>
-                      <option value="series">Series</option>
-                      <option value="music">Music</option>
-                      <option value="colledge">College</option>
+                      <option value="all">All Categories</option>
                       <option value="anime">Anime</option>
+                      <option value="cartoon">Cartoon</option>
+                      <option value="college">College</option>
                       <option value="cute">Cute</option>
+                      <option value="marvel">Marvel</option>
                       <option value="memes">Memes</option>
-                      <option value="coat">Coat</option>
+                      <option value="muisc">Music</option>
+                      <option value="nationalty">Nationality</option>
+                      <option value="series">Series</option>
+                      <option value="sport">Sport</option>
                     </select>
                     <select className="form-select filter-select" id="sortFilter" value={sortFilter} onChange={e=>setSortFilter(e.target.value)}>
                       <option value="default">Sort By</option>
